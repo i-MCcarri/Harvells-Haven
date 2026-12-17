@@ -7,6 +7,138 @@
     <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
     <!-- Load Lucide Icons --><script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        .hero {
+            background-color: #2d4739;
+            color: #fdfbf7;
+            padding: 4rem 1.5rem;
+        }
+
+        .hero-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #C9B675;
+            border: 1px solid rgba(201, 182, 117, 0.45);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.25rem, 4vw, 3.5rem);
+            margin: 0 0 0.5rem;
+            color: #fdfbf7;
+        }
+
+        .hero-tagline {
+            font-size: 1.35rem;
+            font-style: italic;
+            color: #DBCB9B;
+            margin: 0 0 1.25rem;
+        }
+
+        .hero-subtext {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: rgba(253, 251, 247, 0.9);
+            margin-bottom: 2rem;
+            max-width: 52ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: #C9B675;
+            color: #1f3328;
+            font-weight: 600;
+            padding: 0.85rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #DBCB9B;
+        }
+
+        .btn-secondary {
+            border: 1.5px solid #C9B675;
+            color: #fdfbf7;
+            padding: 0.85rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(201, 182, 117, 0.15);
+        }
+
+        /* Portrait Photo Frame */
+        .hero-media {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-photo-frame {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 3 / 4;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid #C9B675;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+            background-color: #fdfbf7;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        /* Responsive Stack for Mobile & Tablet */
+        @media (max-width: 860px) {
+        .hero {
+            padding: 3rem 1.25rem;
+        }
+
+        .hero-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 2.25rem;
+        }
+
+        .hero-subtext {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            justify-content: center;
+        }
+
+        .hero-photo-frame {
+            max-width: 360px;
+        }
+        }
+        
         /* Custom Font Setup using Inter */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
         body {
@@ -147,20 +279,30 @@
 
     <main>
         <!-- Hero Section -->
-        <section class="bg-medium-cream pt-16 pb-24 sm:pt-24 sm:pb-32">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <!-- Logo Image --><img src="assets/images/HH-logo.png" alt="Harvell's Haven Logo - Two dogs" class="max-w-xs mx-auto mb-8">
-
-                <p class="text-lg text-primary-green font-semibold mb-3">Premium Care, Continuous Comfort</p>
-                <h2 class="text-5xl md:text-7xl font-extrabold text-dark-brown leading-tight mb-6">
-                    Where Comfort Comes Home!
-                </h2>
-                <p class="text-xl text-dark-brown max-w-3xl mx-auto mb-10">
-                    providing stress-free, loving care in their own environment, specializing in reducing the anxiety that owners and pets feel during their separation! <br>**—no drop-in visits.
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                <span class="hero-badge">20+ Years Clinical Vet Tech Experience</span>
+                <h1>Harvell’s Haven</h1>
+                <p class="hero-tagline">Where Comfort Comes Home</p>
+                <p class="hero-subtext">
+                    Dedicated in-home overnight pet residency and daytime care in Dallas—keeping your pets safe, calm, and on routine in their own home.
                 </p>
-                <a href="#contact" class="inline-block bg-primary-green text-white text-xl font-bold px-10 py-4 rounded-xl shadow-2xl hover:bg-primary-green-dark transform hover:scale-[1.02] transition duration-300">
-                    Book Your Free Consultation!
-                </a>
+                <div class="hero-actions">
+                    <a href="#booking" class="btn-primary">Schedule a Meet &amp; Greet</a>
+                    <a href="#services" class="btn-secondary">View 24-Hr Care Rates</a>
+                </div>
+                </div>
+
+                <div class="hero-media">
+                <div class="hero-photo-frame">
+                    <img
+                    src="./assets/images/molly-hero.png"
+                    alt="Molly Harvell smiling in a sunlit entryway with a red-nose pitbull-lab mix and a black pug"
+                    class="hero-photo"
+                    />
+                </div>
+                </div>
             </div>
         </section>
 
@@ -249,7 +391,7 @@
                         <div class="bg-light-cream p-6 rounded-xl shadow-lg border-2 border-primary-green flex flex-col justify-between">
                             <div>
                                 <p class="text-2xl font-bold text-primary-green mb-1">Basic Pet Care Plan</p>
-                                <p class="text-4xl font-extrabold mb-4 text-dark-brown">$100/day*</p>
+                                <p class="text-4xl font-extrabold mb-4 text-dark-brown">$125/day*</p>
                                 <p class="text-base font-medium mb-3 text-dark-brown">Our foundational plan for reliable, dedicated care.</p>
                                 <ul class="space-y-2 text-left text-dark-brown">
                                     <li class="flex items-start"><i data-lucide="star" class="w-5 h-5 text-primary-green mr-2 mt-1"></i>Full Day & Overnight Stay Care</li>
@@ -400,7 +542,7 @@
                                     <div class="mb-6">
                                         <label class="block text-sm font-bold mb-2">Service Type</label>
                                         <select name="service" id="service" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:border-primary-green">
-                                            <option>Basic Pet Program ($100/day)</option>
+                                            <option>Basic Pet Program 1-2 Pets ($125/day)</option>
                                             <option>A La Carte Pet Program</option>
                                             <option>Exclusive Pet Program</option>
                                             <option>Service Inquiry</option>
